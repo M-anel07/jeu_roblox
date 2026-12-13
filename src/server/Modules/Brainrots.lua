@@ -1,6 +1,7 @@
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
 local Config = require(ReplicatedStorage.Shared.Config)
+local Images = require(ReplicatedStorage.Shared.BrainrotImages)
 local PlayerService = require(script.Parent.PlayerService)
 
 local Brainrots = {}
@@ -28,22 +29,37 @@ local function spawnOne(map, zoneIndex)
 	local zone = Config.Zones[zoneIndex]
 	local name = zone.brainrots[math.random(#zone.brainrots)]
 
+	local image = Images[name]
 	local p = Instance.new("Part")
 	p.Name = name
-	p.Shape = Enum.PartType.Ball
-	p.Size = Vector3.new(3, 3, 3)
 	p.Anchored = true
 	p.CanCollide = false
-	p.Color = zone.color
-	p.Material = Enum.Material.Neon
 	p.Position = randomPos(map, zoneIndex)
+	if image then
+		p.Size = Vector3.new(4, 4, 4)
+		p.Transparency = 1
+	else
+		p.Shape = Enum.PartType.Ball
+		p.Size = Vector3.new(3, 3, 3)
+		p.Color = zone.color
+		p.Material = Enum.Material.Neon
+	end
 
 	local gui = Instance.new("BillboardGui")
-	gui.Size = UDim2.fromOffset(200, 40)
-	gui.StudsOffset = Vector3.new(0, 3, 0)
-	gui.MaxDistance = 80
+	gui.Size = UDim2.fromOffset(160, image and 160 or 40)
+	gui.StudsOffset = Vector3.new(0, image and 2.5 or 3, 0)
+	gui.MaxDistance = 120
+	if image then
+		local img = Instance.new("ImageLabel")
+		img.Size = UDim2.new(1, 0, 1, -40)
+		img.BackgroundTransparency = 1
+		img.Image = image
+		img.ScaleType = Enum.ScaleType.Fit
+		img.Parent = gui
+	end
 	local t = Instance.new("TextLabel")
-	t.Size = UDim2.fromScale(1, 1)
+	t.Size = UDim2.new(1, 0, 0, 40)
+	t.Position = UDim2.new(0, 0, 1, -40)
 	t.BackgroundTransparency = 1
 	t.Text = name
 	t.TextScaled = true

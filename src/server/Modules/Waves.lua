@@ -32,10 +32,10 @@ local function spawnWave(map, speed)
 			local char = p.Character
 			local hrp = char and char:FindFirstChild("HumanoidRootPart")
 			local hum = char and char:FindFirstChildOfClass("Humanoid")
-			-- Sûr : derrière la ligne rouge, ou dans un trou (sous le niveau du sol)
+			-- Sûr : derrière la ligne rouge, ou dans un trou (la tête sous le niveau du sol)
 			if hrp and hum and hum.Health > 0 then
 				local pos = hrp.Position
-				if pos.Z > 0 and pos.Z >= lo and pos.Z <= hi and pos.Y > 1 then
+				if pos.Z > 0 and pos.Z >= lo and pos.Z <= hi and pos.Y > -2.5 then
 					hum.Health = 0
 				end
 			end
@@ -52,8 +52,6 @@ function Waves.start(map, remotes)
 		while true do
 			task.wait(Config.WAVE_INTERVAL)
 			local speed = math.random(Config.WAVE_SPEED[1], Config.WAVE_SPEED[2])
-			remotes.WaveWarning:FireAllClients(Config.WAVE_WARNING)
-			task.wait(Config.WAVE_WARNING)
 			spawnWave(map, speed)
 		end
 	end)

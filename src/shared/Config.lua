@@ -6,14 +6,18 @@ Config.SAFE_LENGTH = 80
 Config.MAX_CARRY = 5
 Config.BRAINROTS_PER_ZONE = 6
 
--- Fosses : décalage depuis le début de chaque zone, longueur et profondeur
-Config.PIT_OFFSETS = { 35, 80 }
+-- Fosses : longueur, rampes, profondeur (moins de trous dans les zones lointaines)
+function Config.pitOffsets(zoneIndex)
+	if zoneIndex <= 3 then return { 35, 80 } end
+	return { 55 }
+end
+-- Vitesse minimale pour entrer dans chaque zone
+Config.ZoneMinSpeed = { 0, 22, 30, 40, 52, 64, 76, 88, 98, 106 }
 Config.PIT_LENGTH = 28
 Config.PIT_RAMP = 11
 Config.PIT_DEPTH = 8
 
 Config.WAVE_INTERVAL = 14
-Config.WAVE_WARNING = 3
 Config.WAVE_SPEED = { 45, 70 }
 Config.WAVE_FAR_BONUS = 1.0 -- multiplicateur de vitesse en plus au fond de la carte (1.0 = x2)
 

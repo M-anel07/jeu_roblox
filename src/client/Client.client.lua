@@ -118,8 +118,23 @@ remotes.OpenShop.OnClientEvent:Connect(function(kind)
 	frame.Visible = true
 	refresh()
 end)
-remotes.WaveWarning.OnClientEvent:Connect(function(seconds)
-	warning.Visible = true
-	task.delay(seconds, function() warning.Visible = false end)
+remotes.Notify.OnClientEvent:Connect(function(msg)
+	local n = text(gui, { Size = UDim2.fromOffset(600, 50), Position = UDim2.new(0.5, -300, 0.25, 0), Text = msg })
+	task.delay(4, function() n:Destroy() end)
+end)
+
+-- Alerte : affichée seulement quand une vague approche du joueur
+game:GetService("RunService").Heartbeat:Connect(function()
+	local hrp = Players.LocalPlayer.Character and Players.LocalPlayer.Character:FindFirstChild("HumanoidRootPart")
+	local near = false
+	if hrp then
+		for _, w in ipairs(workspace:GetChildren()) do
+			if w.Name == "Wave" then
+				local dz = w.Position.Z - hrp.Position.Z
+				if dz > 0 and dz < 250 then near = true end
+			end
+		end
+	end
+	warning.Visible = near
 end)
 refresh()

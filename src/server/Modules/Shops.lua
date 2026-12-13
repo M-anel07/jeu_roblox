@@ -49,7 +49,7 @@ local function buy(player, kind, id)
 end
 
 function Shops.init(map, remotes)
-	for _, stand in ipairs(map.folder:GetChildren()) do
+	for _, stand in ipairs(map.folder:GetDescendants()) do
 		local kind = stand:GetAttribute("Shop")
 		local prompt = kind and stand:FindFirstChildOfClass("ProximityPrompt")
 		if prompt then

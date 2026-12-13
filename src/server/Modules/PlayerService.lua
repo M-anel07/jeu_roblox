@@ -42,6 +42,30 @@ local function attachBoard(char, skate)
 	local weld = Instance.new("WeldConstraint")
 	weld.Part0, weld.Part1 = hrp, board
 	weld.Parent = board
+	for _, dx in ipairs({ -0.8, 0.8 }) do
+		for _, dz in ipairs({ -1.6, 1.6 }) do
+			local w = Instance.new("Part")
+			w.Shape = Enum.PartType.Ball
+			w.Size = Vector3.new(0.6, 0.6, 0.6)
+			w.Color = Color3.fromRGB(30, 30, 30)
+			w.CanCollide = false
+			w.Massless = true
+			w.CFrame = board.CFrame * CFrame.new(dx, -0.3, dz)
+			w.Parent = board
+			local ww = Instance.new("WeldConstraint")
+			ww.Part0, ww.Part1 = board, w
+			ww.Parent = w
+		end
+	end
+end
+
+-- Le joueur glisse sur le skate : on coupe l'animation de course
+local function disableRunAnimation(char, hum)
+	local animate = char:WaitForChild("Animate", 5)
+	if animate then animate.Disabled = true end
+	local animator = hum:WaitForChild("Animator")
+	for _, t in ipairs(animator:GetPlayingAnimationTracks()) do t:Stop() end
+	animator.AnimationPlayed:Connect(function(track) track:Stop() end)
 end
 
 function PlayerService.applyStats(player)
@@ -64,6 +88,7 @@ function PlayerService.init(remotes)
 			char:WaitForChild("HumanoidRootPart")
 			PlayerService.applyStats(player)
 			PlayerService.pushState(player)
+			disableRunAnimation(char, hum)
 			hum.Died:Connect(function()
 				carried[player] = {}
 				PlayerService.pushState(player)
