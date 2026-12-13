@@ -15,6 +15,7 @@ Config.PIT_DEPTH = 8
 Config.WAVE_INTERVAL = 14
 Config.WAVE_WARNING = 3
 Config.WAVE_SPEED = { 45, 70 }
+Config.WAVE_FAR_BONUS = 1.0 -- multiplicateur de vitesse en plus au fond de la carte (1.0 = x2)
 
 Config.BASE_SPEED = 16
 Config.SPEED_PER_LEVEL = 3

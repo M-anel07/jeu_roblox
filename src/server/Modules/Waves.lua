@@ -25,7 +25,7 @@ local function spawnWave(map, speed)
 	local conn
 	conn = RunService.Heartbeat:Connect(function(dt)
 		local prev = z
-		z -= speed * dt
+		z -= speed * (1 + Config.WAVE_FAR_BONUS * math.clamp(z / map.zonesEnd, 0, 1)) * dt
 		wave.Position = Vector3.new(0, 9, z)
 		local lo, hi = z - THICK / 2, prev + THICK / 2
 		for _, p in ipairs(Players:GetPlayers()) do
