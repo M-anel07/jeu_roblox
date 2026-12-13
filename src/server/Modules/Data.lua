@@ -1,6 +1,7 @@
 local DataStoreService = game:GetService("DataStoreService")
 
-local store = DataStoreService:GetDataStore("BrainrotSkateV1")
+local ok, store = pcall(DataStoreService.GetDataStore, DataStoreService, "BrainrotSkateV1")
+if not ok then store = nil end -- jeu non publié : pas de sauvegarde
 local cache = {}
 local Data = {}
 
@@ -9,7 +10,8 @@ local function default()
 end
 
 function Data.load(player)
-	local ok, saved = pcall(store.GetAsync, store, tostring(player.UserId))
+	local ok, saved = false, nil
+	if store then ok, saved = pcall(store.GetAsync, store, tostring(player.UserId)) end
 	local data = default()
 	if ok and type(saved) == "table" then
 		for k, v in pairs(saved) do data[k] = v end
@@ -24,7 +26,7 @@ end
 
 function Data.save(player)
 	local data = cache[player]
-	if data then
+	if data and store then
 		pcall(store.SetAsync, store, tostring(player.UserId), data)
 	end
 end
